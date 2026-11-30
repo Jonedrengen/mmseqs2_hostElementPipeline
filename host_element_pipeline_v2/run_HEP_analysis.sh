@@ -232,7 +232,7 @@ validate_host_file() {
 
     #check if all sample IDs in the sample_id_list_file are present in the host file
     while IFS= read -r sample_id || [[ -n "$sample_id" ]]; do
-        sample_id_stripped=$(basename "$sample_id" .fasta)
+        sample_id_stripped="${sample_id%.*}"
         if ! grep -Fqx "$sample_id_stripped" <(cut -f1 "$host_file"); then
             write_log "Sample ID $sample_id_stripped not found in host file $host_file" "ERROR" "$log_file"
             exit 1
