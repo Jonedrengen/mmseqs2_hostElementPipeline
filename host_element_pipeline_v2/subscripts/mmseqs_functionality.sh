@@ -310,6 +310,7 @@ run_host_element_screen_processor() {
     local exit_status=$?
     if [[ $exit_status -ne 0 ]]; then
         write_log "Failed to run host element screen processor" "ERROR" "$log_file"
+        exit $exit_status
     else
         write_log "Successfully ran host element screen processor" "INFO" "$log_file"
     fi
